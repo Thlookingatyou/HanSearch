@@ -1,7 +1,7 @@
 "use strict";
 const H=HanSearch, $=id=>document.getElementById(id);
 let selected=new Set(), lastInput="", items=[];
-const settings=()=>({engine:$("engine").value, mode:$("mode").value,regional:$("regional").checked,custom:$("custom").value});
+const settings=()=>({engine:$("engine").value, mode:$("mode").value,regional:$("regional").checked,autoNative:$("autoNative").checked,custom:$("custom").value});
 for(const [id,e] of Object.entries(H.engines)) {
   const o=document.createElement("option");o.value=id;o.textContent=e.name;$("engine").append(o);
 }
@@ -43,6 +43,7 @@ async function save(){await chrome.storage.local.set({settings:settings()});}
 $("query").addEventListener("input",()=>render(true));
 $("query").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("search").disabled){e.preventDefault();$("search").click();}});
 $("regional").addEventListener("change",()=>{render();save();});
+$("autoNative").addEventListener("change",()=>save());
 for(const id of ["engine","mode","custom"]) $(id).addEventListener(id==="custom"?"input":"change",()=>{updatePlan();save();});
 $("search").addEventListener("click",async()=>{
   try {
@@ -58,11 +59,11 @@ $("search").addEventListener("click",async()=>{
   const stored={...H.defaults,...s};
   $("engine").value=H.engines[stored.engine]?stored.engine:"google";
   $("mode").value=stored.mode==="separate"?"separate":"combined";
-  $("regional").checked=!!stored.regional;$("custom").value=stored.custom||"";
+  $("regional").checked=!!stored.regional;$("autoNative").checked=stored.autoNative!==false;$("custom").value=stored.custom||"";
   try{
     const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
     const detected=H.detect(tab?.url);
-    if(detected){$("engine").value=detected.engine;$("query").value=detected.query;}
+    if(detected){$("engine").value=detected.engine;if(!/\bOR\b/.test(detected.query))$("query").value=detected.query;}
   }catch(_){}
   render(true);$("query").focus();
 })();

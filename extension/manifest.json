@@ -1,10 +1,45 @@
 {
   "manifest_version": 3,
-  "name": "HanSearch",
-  "version": "0.1.0",
-  "description": "Search Simplified, Traditional and regional Chinese variants together, powered by OpenCC.",
-  "permissions": ["activeTab", "storage", "contextMenus"],
-  "action": {"default_popup": "popup.html", "default_title": "HanSearch"},
-  "background": {"service_worker": "background.js"},
-  "omnibox": {"keyword": "han"}
+  "name": "HanSearch — 同文搜尋",
+  "version": "0.2.0",
+  "description": "Automatically unify Simplified, Traditional and regional Chinese searches with OpenCC.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HanSearch"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "omnibox": {
+    "keyword": "han"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.com.hk/search*",
+        "https://www.google.com.tw/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.com.au/search*",
+        "https://www.google.co.jp/search*",
+        "https://www.google.com.sg/search*",
+        "https://www.google.de/search*",
+        "https://www.google.fr/search*",
+        "https://www.bing.com/search*",
+        "https://cn.bing.com/search*"
+      ],
+      "js": [
+        "vendor/opencc.js",
+        "core.js",
+        "native-search.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
 }
