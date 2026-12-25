@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HanSearch",
+  "version": "0.1.0",
+  "description": "Search Simplified, Traditional and regional Chinese variants together, powered by OpenCC.",
+  "permissions": ["activeTab", "storage", "contextMenus"],
+  "action": {"default_popup": "popup.html", "default_title": "HanSearch"},
+  "background": {"service_worker": "background.js"},
+  "omnibox": {"keyword": "han"}
+}

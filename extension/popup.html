@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HanSearch</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="logo">漢</div><div><h1>HanSearch</h1><p class="sub">Search across Chinese writing systems</p></div></header>
+<main>
+  <label for="query">Search query</label>
+  <input id="query" type="text" placeholder="人工智慧 · 软件开发" autofocus autocomplete="off" maxlength="500">
+  <div class="fieldrow"><div><label for="engine">Website</label><select id="engine"></select></div><div><label for="mode">Search mode</label><select id="mode"><option value="combined">Combined (OR)</option><option value="separate">Separate tabs</option></select></div></div>
+  <div id="customwrap" hidden><label for="custom">Custom search URL</label><input id="custom" placeholder="https://example.com/search?q={query}" type="url"><p class="hint">Replace the search term in the URL with {query}.</p></div>
+  <label class="toggle"><input type="checkbox" id="regional" checked><span>Include regional vocabulary</span></label>
+  <div class="sectionhead"><h2>Query variants</h2><span id="count" aria-live="polite"></span></div>
+  <div id="variants" class="variants"></div>
+  <p id="hint" class="hint">Enter Chinese text to preview its variants.</p>
+  <button id="search" type="button" disabled>Search</button>
+  <p id="error" aria-live="polite" role="status"></p>
+</main>
+<footer>Powered by OpenCC · Conversion happens on this device</footer>
+<script src="vendor/opencc.js"></script><script src="core.js"></script><script src="popup.js"></script>
+</body></html>
